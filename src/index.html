@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa Del Camba — Panel Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+    <!-- Styles & App -->
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="/assets/logo.jpeg" alt="Logo" class="sidebar__logo-img">
+        <h1 class="sidebar__title">Casa Del Camba</h1>
+        <span class="sidebar__subtitle">Panel Admin</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-btn active" data-view="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-view="inventario" id="nav-inventario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>Inventario</span>
+        </button>
+        <button class="nav-btn" data-view="pedidos" id="nav-pedidos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+          <span>Pedidos en Vivo</span>
+          <span class="nav-badge" id="pedidos-badge" style="display:none">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <span>Casa Del Camba v1.0</span>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+    <main class="main-content" id="main-content">
+
+      <!-- ── HEADER ── -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <h2 class="topbar__title" id="view-title">Dashboard</h2>
+          <span class="topbar__date" id="current-date"></span>
+        </div>
+        <div class="topbar__right">
+          <div class="topbar__notification" id="notification-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notification-count" id="notification-count" style="display:none">0</span>
+          </div>
+          <div class="topbar__user">
+            <span class="topbar__avatar">👤</span>
+            <span>Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ══════════════ VIEW: DASHBOARD ══════════════ -->
+      <section class="view active" id="view-dashboard">
+        <!-- Summary cards -->
+        <div class="summary-cards" id="summary-cards">
+          <div class="summary-card summary-card--green">
+            <div class="summary-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <div class="summary-card__data">
+              <span class="summary-card__value" id="total-ventas">$0</span>
+              <span class="summary-card__label">Ventas del Mes</span>
+            </div>
+          </div>
+          <div class="summary-card summary-card--gold">
+            <div class="summary-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+            </div>
+            <div class="summary-card__data">
+              <span class="summary-card__value" id="total-pedidos">0</span>
+              <span class="summary-card__label">Pedidos Hoy</span>
+            </div>
+          </div>
+          <div class="summary-card summary-card--red">
+            <div class="summary-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <div class="summary-card__data">
+              <span class="summary-card__value" id="total-productos">0</span>
+              <span class="summary-card__label">Productos Activos</span>
+            </div>
+          </div>
+          <div class="summary-card summary-card--blue">
+            <div class="summary-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="summary-card__data">
+              <span class="summary-card__value" id="stock-bajo">0</span>
+              <span class="summary-card__label">Stock Bajo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 class="chart-card__title">Ventas — Últimos 6 Meses</h3>
+            <div class="chart-card__body">
+              <canvas id="chart-ventas-mensuales"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-card__title">Tipo de Entrega</h3>
+            <div class="chart-card__body chart-card__body--pie">
+              <canvas id="chart-tipo-entrega"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ VIEW: INVENTARIO ══════════════ -->
+      <section class="view" id="view-inventario">
+        <div class="view-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-productos" placeholder="Buscar producto..." />
+          </div>
+          <button class="btn btn--primary" id="btn-nuevo-producto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuevo Producto
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="tabla-productos">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productos-tbody">
+              <!-- Rows rendered by JS -->
+            </tbody>
+          </table>
+          <div class="table-empty" id="productos-empty" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <p>No se encontraron productos</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════ VIEW: PEDIDOS ══════════════ -->
+      <section class="view" id="view-pedidos">
+        <div class="view-toolbar">
+          <div class="filter-pills">
+            <button class="pill active" data-filter="todos" id="filter-todos">Todos</button>
+            <button class="pill" data-filter="pendiente" id="filter-pendiente">🟡 Pendiente</button>
+            <button class="pill" data-filter="pagado" id="filter-pagado">🟢 Pagado</button>
+            <button class="pill" data-filter="entregado" id="filter-entregado">✅ Entregado</button>
+            <button class="pill" data-filter="cancelado" id="filter-cancelado">🔴 Cancelado</button>
+          </div>
+        </div>
+
+        <div class="pedidos-grid" id="pedidos-grid">
+          <!-- Order cards rendered by JS -->
+        </div>
+        <div class="table-empty" id="pedidos-empty" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          <p>No hay pedidos con este filtro</p>
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- ═══════════════════ MODAL: PRODUCTO ═══════════════════ -->
+    <div class="modal-overlay" id="modal-producto" style="display:none">
+      <div class="modal">
+        <div class="modal__header">
+          <h3 class="modal__title" id="modal-producto-title">Nuevo Producto</h3>
+          <button class="modal__close" id="modal-producto-close">&times;</button>
+        </div>
+        <form class="modal__body" id="form-producto">
+          <div class="form-grid">
+            <div class="form-group form-group--full">
+              <label for="prod-nombre">Nombre del Producto</label>
+              <input type="text" id="prod-nombre" required placeholder="Ej: Majadito de charque" />
+            </div>
+            <div class="form-group">
+              <label for="prod-categoria">Categoría</label>
+              <select id="prod-categoria" required>
+                <option value="">Seleccionar...</option>
+                <option value="plato_fuerte">Plato Fuerte</option>
+                <option value="entrada">Entrada</option>
+                <option value="bebida">Bebida</option>
+                <option value="postre">Postre</option>
+                <option value="combo">Combo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prod-precio">Precio (CLP $)</label>
+              <input type="number" id="prod-precio" required min="0" step="100" placeholder="8500" />
+            </div>
+            <div class="form-group">
+              <label for="prod-stock">Stock Disponible</label>
+              <input type="number" id="prod-stock" required min="0" placeholder="50" />
+            </div>
+            <div class="form-group">
+              <label for="prod-imagen">URL de Imagen</label>
+              <input type="url" id="prod-imagen" placeholder="https://..." />
+            </div>
+            <div class="form-group form-group--full">
+              <label for="prod-descripcion">Descripción</label>
+              <textarea id="prod-descripcion" rows="3" placeholder="Descripción del plato..."></textarea>
+            </div>
+          </div>
+          <input type="hidden" id="prod-id" />
+          <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" id="btn-cancelar-producto">Cancelar</button>
+            <button type="submit" class="btn btn--primary" id="btn-guardar-producto">Guardar Producto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ MODAL: CONFIRMAR ELIMINAR ═══════════════════ -->
+    <div class="modal-overlay" id="modal-confirmar" style="display:none">
+      <div class="modal modal--sm">
+        <div class="modal__header modal__header--danger">
+          <h3 class="modal__title">Confirmar Eliminación</h3>
+          <button class="modal__close" id="modal-confirmar-close">&times;</button>
+        </div>
+        <div class="modal__body">
+          <p class="confirm-text">¿Estás seguro de que quieres eliminar <strong id="confirm-nombre"></strong>?</p>
+          <p class="confirm-subtext">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal__actions">
+          <button class="btn btn--ghost" id="btn-cancelar-eliminar">Cancelar</button>
+          <button class="btn btn--danger" id="btn-confirmar-eliminar">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ TOAST NOTIFICATIONS ═══════════════════ -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </body>
+</html>
